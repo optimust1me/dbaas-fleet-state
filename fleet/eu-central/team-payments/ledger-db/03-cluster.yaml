@@ -1,0 +1,41 @@
+---
+# Source: pg-dbaas-template/templates/03-cluster.yaml
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: ledger-db
+  namespace: team-payments-ledger-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  instances: 2
+  imageName: ghcr.io/cloudnative-pg/postgresql:16
+  storage:
+    size: 2Gi
+  certificates:
+    serverTLSSecret: ledger-db-server-cert
+    serverCASecret: ledger-db-server-cert
+    replicationTLSSecret: ledger-db-replication-cert
+    clientCASecret: ledger-db-app-cert
+  postgresql:
+    pg_hba:
+      - hostssl all all all cert
+  bootstrap:
+    recovery:
+      source: primary-s3
+  replica:
+    enabled: true
+    source: primary-s3
+  externalClusters:
+    - name: primary-s3
+      barmanObjectStore:
+        destinationPath: s3://pg-backups/team-payments/ledger-db
+        endpointURL: http://minio:9000
+        s3Credentials:
+          accessKeyId:
+            name: minio-creds
+            key: ACCESS_KEY_ID
+          secretAccessKey:
+            name: minio-creds
+            key: ACCESS_SECRET_KEY
+

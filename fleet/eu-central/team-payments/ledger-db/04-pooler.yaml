@@ -1,0 +1,20 @@
+---
+# Source: pg-dbaas-template/templates/04-pooler.yaml
+apiVersion: postgresql.cnpg.io/v1
+kind: Pooler
+metadata:
+  name: ledger-db-pooler-rw
+  namespace: team-payments-ledger-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  cluster:
+    name: ledger-db
+  instances: 2
+  type: rw
+  pgbouncer:
+    poolMode: transaction
+    parameters:
+      max_client_conn: "500"
+      default_pool_size: "25"
+

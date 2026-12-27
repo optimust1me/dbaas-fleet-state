@@ -1,0 +1,16 @@
+---
+# Source: pg-dbaas-template/templates/05-podmonitor.yaml
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: ledger-db-metrics
+  namespace: team-payments-ledger-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  selector:
+    matchLabels:
+      cnpg.io/cluster: ledger-db
+  podMetricsEndpoints:
+    - port: metrics
+

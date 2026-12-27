@@ -1,0 +1,67 @@
+---
+# Source: pg-dbaas-template/templates/02-certs.yaml
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ledger-db-server-cert
+  namespace: team-payments-ledger-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  secretName: ledger-db-server-cert
+  duration: 720h
+  renewBefore: 168h
+  commonName: ledger-db-rw
+  dnsNames:
+    - ledger-db-rw
+    - ledger-db-rw.team-payments-ledger-db
+    - ledger-db-rw.team-payments-ledger-db.svc
+    - ledger-db-ro
+    - ledger-db-r
+    - ledger-db-pooler-rw
+  usages:
+    - server auth
+  issuerRef:
+    name: vault-issuer
+    kind: ClusterIssuer
+
+---
+# Source: pg-dbaas-template/templates/02-certs.yaml
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ledger-db-replication-cert
+  namespace: team-payments-ledger-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  secretName: ledger-db-replication-cert
+  duration: 720h
+  renewBefore: 168h
+  commonName: streaming_replica
+  usages:
+    - client auth
+  issuerRef:
+    name: vault-issuer
+    kind: ClusterIssuer
+
+---
+# Source: pg-dbaas-template/templates/02-certs.yaml
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ledger-db-app-cert
+  namespace: team-payments-ledger-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  secretName: ledger-db-app-cert
+  duration: 720h
+  renewBefore: 168h
+  commonName: app
+  usages:
+    - client auth
+  issuerRef:
+    name: vault-issuer
+    kind: ClusterIssuer
+
