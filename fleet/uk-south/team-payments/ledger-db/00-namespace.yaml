@@ -1,0 +1,13 @@
+---
+# Source: pg-dbaas-template/templates/00-namespace.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-payments-ledger-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+  labels:
+    team: team-payments
+    cluster: ledger-db
+    region: uk-south
+
