@@ -14,9 +14,7 @@ spec:
     size: 2Gi
   certificates:
     serverTLSSecret: ledger-db-server-cert
-    serverCASecret: ledger-db-server-cert
     replicationTLSSecret: ledger-db-replication-cert
-    clientCASecret: ledger-db-app-cert
   postgresql:
     pg_hba:
       - hostssl all all all cert
