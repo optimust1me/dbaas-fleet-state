@@ -55,15 +55,55 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: ledger-db-app-cert
+  name: ledger-db-payments-ro-cert
   namespace: team-payments-ledger-db
   annotations:
     argocd.argoproj.io/sync-wave: "-1"
 spec:
-  secretName: ledger-db-app-cert
+  secretName: ledger-db-payments-ro-cert
   duration: 720h
   renewBefore: 168h
-  commonName: app
+  commonName: payments_ro
+  usages:
+    - client auth
+  issuerRef:
+    name: vault-issuer
+    kind: ClusterIssuer
+
+---
+# Source: pg-dbaas-template/templates/02-certs.yaml
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ledger-db-payments-rw-cert
+  namespace: team-payments-ledger-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  secretName: ledger-db-payments-rw-cert
+  duration: 720h
+  renewBefore: 168h
+  commonName: payments_rw
+  usages:
+    - client auth
+  issuerRef:
+    name: vault-issuer
+    kind: ClusterIssuer
+
+---
+# Source: pg-dbaas-template/templates/02-certs.yaml
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ledger-db-payments-admin-cert
+  namespace: team-payments-ledger-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  secretName: ledger-db-payments-admin-cert
+  duration: 720h
+  renewBefore: 168h
+  commonName: payments_admin
   usages:
     - client auth
   issuerRef:
