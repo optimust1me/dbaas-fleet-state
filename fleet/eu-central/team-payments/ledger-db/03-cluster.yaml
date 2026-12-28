@@ -12,6 +12,38 @@ spec:
   imageName: ghcr.io/cloudnative-pg/postgresql:16
   storage:
     size: 2Gi
+  certificates:
+    serverTLSSecret: ledger-db-server-cert
+    serverCASecret: ledger-db-server-cert
+    replicationTLSSecret: ledger-db-replication-cert
+    clientCASecret: ledger-db-server-cert
+  managed:
+    roles:
+      - name: payments_ro
+        ensure: present
+        login: true
+        superuser: false
+        inherit: true
+        inRoles:
+          - pg_read_all_data
+      - name: payments_rw
+        ensure: present
+        login: true
+        superuser: false
+        inherit: true
+        inRoles:
+          - pg_read_all_data
+          - pg_write_all_data
+      - name: payments_admin
+        ensure: present
+        login: true
+        superuser: false
+        inherit: true
+        createdb: true
+        createrole: true
+        inRoles:
+          - pg_read_all_data
+          - pg_write_all_data
   postgresql:
     pg_hba:
       - hostssl all all all cert
