@@ -17,4 +17,6 @@ spec:
     parameters:
       max_client_conn: "500"
       default_pool_size: "25"
+      auth_type: cert
+      client_tls_sslmode: verify-full
 

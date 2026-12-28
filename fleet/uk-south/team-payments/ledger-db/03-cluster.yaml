@@ -46,7 +46,10 @@ spec:
           - pg_write_all_data
   postgresql:
     pg_hba:
-      - hostssl all all all cert
+      - hostssl all all all cert map=dbaas_cert_map
+    pg_ident:
+      - dbaas_cert_map /^(.*)$ \1
+      - dbaas_cert_map cnpg_pooler_pgbouncer /^(.*)$
   backup:
     barmanObjectStore:
       destinationPath: s3://pg-backups/team-payments/ledger-db
