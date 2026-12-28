@@ -19,6 +19,11 @@ spec:
     - ledger-db-ro
     - ledger-db-r
     - ledger-db-pooler-rw
+    - "ledger-db-rw.team-payments.eu-central.dbaas.internal"
+    - "ledger-db-ro.team-payments.eu-central.dbaas.internal"
+    - "ledger-db-r.team-payments.eu-central.dbaas.internal"
+    - "ledger-db-pooler.team-payments.eu-central.dbaas.internal"
+    - "ledger-db-rw.team-payments.global.dbaas.internal"
   usages:
     - server auth
   issuerRef:

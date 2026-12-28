@@ -1,0 +1,64 @@
+---
+# Source: pg-dbaas-template/templates/06-dns-endpoints.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: ledger-db-dns-rw
+  namespace: team-payments-ledger-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+    external-dns.alpha.kubernetes.io/hostname: "ledger-db-rw.team-payments.eu-central.dbaas.internal"
+    external-dns.alpha.kubernetes.io/target: "192.168.107.7"
+    external-dns.alpha.kubernetes.io/ttl: "10"
+spec:
+  type: ExternalName
+  externalName: ledger-db-rw.team-payments-ledger-db.svc.cluster.local
+
+---
+# Source: pg-dbaas-template/templates/06-dns-endpoints.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: ledger-db-dns-ro
+  namespace: team-payments-ledger-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+    external-dns.alpha.kubernetes.io/hostname: "ledger-db-ro.team-payments.eu-central.dbaas.internal"
+    external-dns.alpha.kubernetes.io/target: "192.168.107.7"
+    external-dns.alpha.kubernetes.io/ttl: "10"
+spec:
+  type: ExternalName
+  externalName: ledger-db-ro.team-payments-ledger-db.svc.cluster.local
+
+---
+# Source: pg-dbaas-template/templates/06-dns-endpoints.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: ledger-db-dns-r
+  namespace: team-payments-ledger-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+    external-dns.alpha.kubernetes.io/hostname: "ledger-db-r.team-payments.eu-central.dbaas.internal"
+    external-dns.alpha.kubernetes.io/target: "192.168.107.7"
+    external-dns.alpha.kubernetes.io/ttl: "10"
+spec:
+  type: ExternalName
+  externalName: ledger-db-r.team-payments-ledger-db.svc.cluster.local
+
+---
+# Source: pg-dbaas-template/templates/06-dns-endpoints.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: ledger-db-dns-pooler
+  namespace: team-payments-ledger-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+    external-dns.alpha.kubernetes.io/hostname: "ledger-db-pooler.team-payments.eu-central.dbaas.internal"
+    external-dns.alpha.kubernetes.io/target: "192.168.107.7"
+    external-dns.alpha.kubernetes.io/ttl: "10"
+spec:
+  type: ExternalName
+  externalName: ledger-db-pooler-rw.team-payments-ledger-db.svc.cluster.local
+
