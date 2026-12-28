@@ -14,9 +14,9 @@ spec:
     size: 2Gi
   certificates:
     serverTLSSecret: ledger-db-server-cert
-    serverCASecret: ledger-db-server-cert
+    serverCASecret: ledger-db-vault-ca
     replicationTLSSecret: ledger-db-replication-cert
-    clientCASecret: ledger-db-server-cert
+    clientCASecret: ledger-db-vault-ca
   managed:
     roles:
       - name: payments_ro
