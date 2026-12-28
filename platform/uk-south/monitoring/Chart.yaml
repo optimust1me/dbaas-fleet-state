@@ -1,0 +1,7 @@
+apiVersion: v2
+name: platform-monitoring
+version: 1.0.0
+dependencies:
+  - name: kube-prometheus-stack
+    version: 69.8.2
+    repository: oci://ghcr.io/prometheus-community/charts

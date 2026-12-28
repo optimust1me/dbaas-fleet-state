@@ -1,0 +1,7 @@
+kube-prometheus-stack:
+  grafana:
+    adminPassword: admin
+  prometheus:
+    prometheusSpec:
+      podMonitorSelectorNilUsesHelmValues: false
+      serviceMonitorSelectorNilUsesHelmValues: false
