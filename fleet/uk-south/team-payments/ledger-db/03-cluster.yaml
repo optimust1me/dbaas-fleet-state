@@ -12,17 +12,13 @@ spec:
   imageName: ghcr.io/cloudnative-pg/postgresql:16
   storage:
     size: 2Gi
-  certificates:
-    serverTLSSecret: ledger-db-server-cert
-    serverCASecret: ledger-db-server-cert
-    replicationTLSSecret: ledger-db-replication-cert
-    clientCASecret: ledger-db-replication-cert
   postgresql:
     pg_hba:
       - hostssl all all all cert
   backup:
     barmanObjectStore:
       destinationPath: s3://pg-backups/team-payments/ledger-db
+      serverName: ledger-db
       endpointURL: http://minio:9000
       s3Credentials:
         accessKeyId:
@@ -37,6 +33,7 @@ spec:
     - name: primary-s3
       barmanObjectStore:
         destinationPath: s3://pg-backups/team-payments/ledger-db
+        serverName: ledger-db
         endpointURL: http://minio:9000
         s3Credentials:
           accessKeyId:
